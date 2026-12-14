@@ -75,3 +75,44 @@
   margin-top:6px;
   font-weight:500;
 }
+
+/* ===== Beberapa jabatan di perusahaan yang sama ===== */
+.exp-company-head {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.exp-roles {
+  margin-top: 16px;
+  border-left: 2px solid var(--border);
+  padding-left: 18px;
+}
+
+.exp-role-item {
+  position: relative;
+  padding-bottom: 18px;
+}
+
+.exp-role-item:last-child {
+  padding-bottom: 0;
+}
+
+.exp-role-item::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 7px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.exp-role-item:first-child::before {
+  background: var(--cyan);
+}
+
+.exp-role-item .exp-role {
+  font-size: 15px;
+}

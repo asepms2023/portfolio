@@ -1,7 +1,8 @@
 import { experienceData } from "../data/experienceData";
 import {
   formatDate,
-  calculateJobDuration
+  calculateJobDuration,
+  groupJobsByCompany
 } from "../utils/experienceHelper";
 
 function Experience({ language }) {
@@ -38,34 +39,53 @@ function Experience({ language }) {
 
       <div className="timeline">
 
-        {sortedJobs.map((job) => {
+        {groupJobsByCompany(sortedJobs).map((group) => {
 
-          const start = formatDate(job.start_date, language);
+          const presentLabel = language === "IND" ? "Sekarang" : "Present";
 
-          const end = job.end_date
-            ? formatDate(job.end_date, language)
-            : (language === "IND" ? "Sekarang" : "Present");
+          const renderPeriod = (item) => {
+            const start = formatDate(item.start_date, language);
+            const end = item.end_date
+              ? formatDate(item.end_date, language)
+              : presentLabel;
+            return `${start} - ${end}`;
+          };
 
-          const duration = calculateJobDuration(job, language);
+          // 1 jabatan: tampilan lama
+          if (group.roles.length === 1) {
+            const job = group.roles[0];
+            return (
+              <div className="timeline-item" key={job.id}>
+                <div className="exp-role">{job.role}</div>
+                <div className="exp-company">{job.company}</div>
+                <span className="exp-year">{renderPeriod(job)}</span>
+                <div className="exp-duration">
+                  {calculateJobDuration(job, language)}
+                </div>
+              </div>
+            );
+          }
 
+          // >1 jabatan di perusahaan yang sama: digabung
           return (
-
-            <div className="timeline-item" key={job.id}>
-
-              <div className="exp-role">{job.role}</div>
-
-              <div className="exp-company">{job.company}</div>
-
-              <span className="exp-year">
-                {start} - {end}
-              </span>
-
+            <div className="timeline-item" key={group.company}>
+              <div className="exp-company exp-company-head">{group.company}</div>
               <div className="exp-duration">
-                {duration}
+                {calculateJobDuration(group, language)}
               </div>
 
+              <div className="exp-roles">
+                {group.roles.map((job) => (
+                  <div className="exp-role-item" key={job.id}>
+                    <div className="exp-role">{job.role}</div>
+                    <span className="exp-year">{renderPeriod(job)}</span>
+                    <div className="exp-duration">
+                      {calculateJobDuration(job, language)}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-
           );
 
         })}

@@ -25,7 +25,7 @@ export function calculateExperience(jobs) {
 
   return {
     expValue,
-    companiesValue: jobs.length
+    companiesValue: new Set(jobs.map(job => job.company)).size
   };
 }
 
@@ -101,5 +101,32 @@ export function sortJobs(jobs) {
 
     // urut dari start_date terbaru
     return b.start_date.localeCompare(a.start_date);
+  });
+}
+
+
+// GABUNGKAN JABATAN DI PERUSAHAAN YANG SAMA (SEPERTI LINKEDIN)
+export function groupJobsByCompany(sortedJobs) {
+  const groups = [];
+  const index = {};
+
+  sortedJobs.forEach(job => {
+    if (index[job.company] === undefined) {
+      index[job.company] = groups.length;
+      groups.push({ company: job.company, roles: [] });
+    }
+    groups[index[job.company]].roles.push(job);
+  });
+
+  return groups.map(group => {
+    const starts = group.roles.map(r => r.start_date).sort();
+    const isCurrent = group.roles.some(r => !r.end_date);
+    const ends = group.roles.map(r => r.end_date).filter(Boolean).sort();
+
+    return {
+      ...group,
+      start_date: starts[0],
+      end_date: isCurrent ? "" : ends[ends.length - 1]
+    };
   });
 }
