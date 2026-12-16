@@ -1,8 +1,14 @@
+import { useState, useRef } from "react";
 import { certificatesData } from "../data/certificatesData";
+
+// Jumlah sertifikat yang tampil sebelum "Lihat Semua"
+const INITIAL_COUNT = 6;
 
 function Certificates({ language }) {
 
   const data = certificatesData;
+  const [showAll, setShowAll] = useState(false);
+  const sectionRef = useRef(null);
 
   const formatDate = (dateStr) => {
     if (!dateStr) return null;
@@ -19,9 +25,10 @@ function Certificates({ language }) {
     if (!end_date) return false;
 
     const now = new Date();
-    const end = new Date(end_date + "-01");
+    const [y, m] = end_date.split("-").map(Number);
+    const firstDayAfterEnd = new Date(y, m, 1); // berlaku sampai akhir bulan end_date
 
-    return now > end;
+    return now >= firstDayAfterEnd;
   };
 
   // PREPROCESS DATA
@@ -39,11 +46,25 @@ function Certificates({ language }) {
     const dateA = a.start_date ? new Date(a.start_date + "-01") : new Date(0);
     const dateB = b.start_date ? new Date(b.start_date + "-01") : new Date(0);
 
-    return dateB - dateA;
+    if (dateB - dateA !== 0) return dateB - dateA;
+
+    // tanggal sama: yang ditambahkan terakhir (id lebih besar) di depan
+    return (b.id || 0) - (a.id || 0);
   });
 
+  const hasMore = sortedList.length > INITIAL_COUNT;
+  const visibleList = showAll ? sortedList : sortedList.slice(0, INITIAL_COUNT);
+
+  const toggleShowAll = () => {
+    if (showAll) {
+      // saat ditutup, kembali ke atas section agar tidak "tersesat" di bawah
+      sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    setShowAll(!showAll);
+  };
+
   return (
-    <section id="certificates">
+    <section id="certificates" ref={sectionRef}>
 
       <div className="section-label">
         {language === "IND" ? data.label.id : data.label.en}
@@ -57,7 +78,7 @@ function Certificates({ language }) {
 
       <div className="cert-grid">
 
-        {sortedList.map((cert) => {
+        {visibleList.map((cert) => {
 
           const start = formatDate(cert.start_date);
           const end = formatDate(cert.end_date);
@@ -114,6 +135,22 @@ function Certificates({ language }) {
         })}
 
       </div>
+
+      {hasMore && (
+        <div className="cert-toggle-wrapper">
+          <button
+            type="button"
+            className="btn-secondary cert-toggle-btn"
+            onClick={toggleShowAll}
+          >
+            {showAll
+              ? (language === "IND" ? "Tampilkan Lebih Sedikit" : "Show Less")
+              : (language === "IND"
+                  ? `Lihat Semua (${sortedList.length})`
+                  : `Show All (${sortedList.length})`)}
+          </button>
+        </div>
+      )}
 
     </section>
   );

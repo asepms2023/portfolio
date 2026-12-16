@@ -68,3 +68,16 @@
   color:#888;
   margin-top:4px;
 }
+
+/* ===== Tombol Show more / less ===== */
+.cert-toggle-wrapper{
+  display:flex;
+  justify-content:center;
+  margin-top:28px;
+}
+
+.cert-toggle-btn{
+  background:transparent;
+  cursor:pointer;
+  font-family:inherit;
+}
