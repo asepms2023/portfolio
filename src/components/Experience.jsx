@@ -1,97 +1,57 @@
 import { experienceData } from "../data/experienceData";
-import {
-  formatDate,
-  calculateJobDuration,
-  groupJobsByCompany
-} from "../utils/experienceHelper";
+import { t } from "../utils/i18n";
+import SectionHead from "./SectionHead";
+import Typewriter from "./Typewriter";
+import { formatDate, calculateJobDuration, sortJobs, groupJobsByCompany } from "../utils/experienceHelper";
+
+function Period({ item, language }) {
+  const start = formatDate(item.start_date, language);
+  const end = item.end_date ? formatDate(item.end_date, language) : (language === "IND" ? "Sekarang" : "Present");
+  return <span className="exp-period mono">{start} — {end}</span>;
+}
 
 function Experience({ language }) {
-
   const data = experienceData;
-
-  // 🔥 SORTING
-  const sortedJobs = [...data.jobs].sort((a, b) => {
-
-    const aCurrent = !a.end_date;
-    const bCurrent = !b.end_date;
-
-    if (aCurrent && !bCurrent) return -1;
-    if (!aCurrent && bCurrent) return 1;
-
-    const dateA = a.start_date ? new Date(a.start_date + "-01") : new Date(0);
-    const dateB = b.start_date ? new Date(b.start_date + "-01") : new Date(0);
-
-    return dateB - dateA;
-  });
+  const groups = groupJobsByCompany(sortJobs(data.jobs));
 
   return (
-    <section id="experience">
-
-      <div className="section-label">
-        {language === "IND" ? data.label.id : data.label.en}
-      </div>
-
-      <div className="section-title">
-        {language === "IND" ? data.title.id : data.title.en}
-      </div>
-
-      <div className="divider-line"></div>
+    <section id="experience" className="section experience alt">
+      <SectionHead label={data.label} title={data.title} language={language} />
 
       <div className="timeline">
-
-        {groupJobsByCompany(sortedJobs).map((group) => {
-
-          const presentLabel = language === "IND" ? "Sekarang" : "Present";
-
-          const renderPeriod = (item) => {
-            const start = formatDate(item.start_date, language);
-            const end = item.end_date
-              ? formatDate(item.end_date, language)
-              : presentLabel;
-            return `${start} - ${end}`;
-          };
-
-          // 1 jabatan: tampilan lama
-          if (group.roles.length === 1) {
-            const job = group.roles[0];
-            return (
-              <div className="timeline-item" key={job.id}>
-                <div className="exp-role">{job.role}</div>
-                <div className="exp-company">{job.company}</div>
-                <span className="exp-year">{renderPeriod(job)}</span>
-                <div className="exp-duration">
-                  {calculateJobDuration(job, language)}
-                </div>
-              </div>
-            );
-          }
-
-          // >1 jabatan di perusahaan yang sama: digabung
+        {groups.map((g, gi) => {
+          const current = !g.end_date;
+          const multi = g.roles.length > 1;
           return (
-            <div className="timeline-item" key={group.company}>
-              <div className="exp-company exp-company-head">{group.company}</div>
-              <div className="exp-duration">
-                {calculateJobDuration(group, language)}
+            <article key={g.company} className={`exp-item reveal ${current ? "current" : ""}`} style={{ "--d": `${gi * 100}ms` }}>
+              <div className="exp-side">
+                <span className="exp-dot" />
+                <span className="exp-duration mono">{calculateJobDuration(g, language)}</span>
               </div>
+              <div className="exp-body">
+                <h3 className="exp-company">{g.company}</h3>
+                {g.roles[0].location && <span className="exp-location">{g.roles[0].location}</span>}
+                {g.roles.find((r) => r.domain) && (
+                  <span className="exp-domain">{t(g.roles.find((r) => r.domain).domain, language)}</span>
+                )}
 
-              <div className="exp-roles">
-                {group.roles.map((job) => (
-                  <div className="exp-role-item" key={job.id}>
-                    <div className="exp-role">{job.role}</div>
-                    <span className="exp-year">{renderPeriod(job)}</span>
-                    <div className="exp-duration">
-                      {calculateJobDuration(job, language)}
+                {g.roles.map((job) => (
+                  <div key={job.id} className={`exp-role ${multi ? "multi" : ""}`}>
+                    <div className="exp-role-head">
+                      <Typewriter key={t(job.role, language)} as="h4" text={t(job.role, language)} delay={250} speed={40} />
+                      {!job.end_date && <span className="now">{language === "IND" ? "Sekarang" : "Present"}</span>}
                     </div>
+                    <Period item={job} language={language} />
+                    {job.points?.length > 0 && (
+                      <ul>{job.points.map((p, i) => <li key={i} style={{ "--i": i }}>{t(p, language)}</li>)}</ul>
+                    )}
                   </div>
                 ))}
               </div>
-            </div>
+            </article>
           );
-
         })}
-
       </div>
-
     </section>
   );
 }

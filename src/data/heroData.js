@@ -1,7 +1,11 @@
 export const heroData = {
-  greeting: {
-    en: "👋 Hi, It's Me",
-    id: "Halo, salam 👋"
+  greeting: { en: "👋 Hi, It's Me", id: "👋 Halo, salam" },
+
+  // Nama di hero: baris pertama diawali "I'm", bagian highlight berwarna gradasi
+  name: {
+    prefix: "I'm",
+    highlight: "Mohamad Asep",
+    rest: "Shayfullah"
   },
 
   subtitle: {
@@ -15,54 +19,22 @@ export const heroData = {
     }
   },
 
-  button: {
-    contact: {
-      en: "Contact Me",
-      id: "Hubungi Saya"
-    },
-    cv: {
-      en: "View CV",
-      id: "Lihat CV"
-    }
+  buttons: {
+    contact: { en: "Contact Me", id: "Hubungi Saya" },
+    work: { en: "See Case Studies", id: "Lihat Studi Kasus" },
+    cv: { en: "Download CV", id: "Unduh CV" }
   },
 
-  exp: {
-    en: "Years Exp.",
-    id: "Tahun Pengalaman"
-  },
+  exp: { en: "Years Exp.", id: "Tahun Pengalaman" },
 
-  // FILE & IMAGE (langsung dari public)
-  profile: {
-    profile_main: "/assets/img/profile/Photo_Profile.png",
-    profile_hover: "/assets/img/profile/Photo2nd.png"
-  },
+  // Alur data di bawah hero (animasi)
+  pipeline: ["ERP / CSV", "Validate", "Turbo Integrator", "TM1 Cube", "Reports"],
 
-  social: [
-    {
-      type: "email",
-      link: "mailto:asepms2023@gmail.com",
-      img: "/assets/img/hero/email.png"
-    },
-    // {
-    //   type: "call",
-    //   link: "https://wa.me/6285280048627",
-    //   img: "/assets/img/hero/call.png"
-    // },
-    {
-      type: "github",
-      link: "https://github.com/asepms2023",
-      img: "/assets/img/hero/github.png"
-    },
-    {
-      type: "linkedin",
-      link: "https://www.linkedin.com/in/m-asep-shayfullah-0423171b9",
-      img: "/assets/img/hero/linkedin.png"
-    }
-
-  ],
-
-  cv: {
-    en: "/assets/file/CV_MAsepS.pdf",
-    id: "/assets/file/CV_MAsepS-Ind.pdf"
+  // Kartu dekoratif: ilustrasi tampilan cube TM1 (baris = akun, kolom = periode).
+  // Angkanya acak & berganti otomatis — BUKAN data klien.
+  modelCard: {
+    title: { en: "Planning model", id: "Model perencanaan" },
+    rows: ["Revenue", "Opex", "Capex", "Cash Flow"],
+    status: { en: "Rules OK", id: "Rules OK" }
   }
 };

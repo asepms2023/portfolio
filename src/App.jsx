@@ -1,106 +1,48 @@
-import { useState, useEffect, useRef } from "react";
-
+import { useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import Stats from "./components/Stats";
 import About from "./components/About";
-import TechStack from "./components/TechStack";
+import CaseStudies from "./components/CaseStudies";
 import Experience from "./components/Experience";
+import Skills from "./components/Skills";
 import Certificates from "./components/Certificates";
-import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import { useReveal } from "./hooks/useReveal";
 
 function App() {
-
+  // Default: English & dark mode
   const [language, setLanguage] = useState("ENG");
   const [theme, setTheme] = useState("dark");
   const [fading, setFading] = useState(false);
 
-  const savedSectionRef = useRef(null);
+  useReveal([language]);
 
-  // HANDLE LANGUAGE CHANGE (SMOOTH + TETAP DI SECTION)
-  const handleLanguageChange = (lang) => {
-
-    const sections = [
-      "home",
-      "about",
-      "techstack",
-      "experience",
-      "certificates",
-      "projects",
-      "contact",
-    ];
-
-    let currentSection = "home";
-
-    for (const id of sections) {
-      const el = document.getElementById(id);
-      if (el && window.scrollY >= el.offsetTop - 200) {
-        currentSection = id;
-      }
-    }
-
-    savedSectionRef.current = currentSection;
-
+  const changeLanguage = (lang) => {
+    if (lang === language) return;
     setFading(true);
-    setLanguage(lang);
+    setTimeout(() => {
+      setLanguage(lang);
+      document.documentElement.lang = lang === "IND" ? "id" : "en";
+      setFading(false);
+    }, 180);
   };
 
-  // SCROLL BALIK KE SECTION SETELAH GANTI BAHASA
-  useEffect(() => {
-
-    if (!savedSectionRef.current) return;
-
-    const sectionId = savedSectionRef.current;
-
-    const timer = setTimeout(() => {
-
-      const el = document.getElementById(sectionId);
-
-      if (el) {
-        const navHeight = 80;
-
-        window.scrollTo({
-          top: el.offsetTop - navHeight,
-          behavior: "instant",
-        });
-      }
-
-      savedSectionRef.current = null;
-      setFading(false);
-
-    }, 120);
-
-    return () => clearTimeout(timer);
-
-  }, [language]);
-
   return (
-    <div
-      className={`
-        ${theme === "light" ? "light-mode" : ""}
-        ${fading ? "lang-fade" : ""}
-      `}
-    >
-
-      <Navbar
-        language={language}
-        setLanguage={handleLanguageChange}
-        theme={theme}
-        setTheme={setTheme}
-      />
-
-      <Hero language={language} />
-      <About language={language} />
-      <TechStack language={language} />
-
-      <Experience language={language} />
-      <Certificates language={language} />
-
-      <Projects language={language} />
-      <Contact language={language} />
+    <div className={`app ${fading ? "lang-fade" : ""}`} data-theme={theme}>
+      <Navbar language={language} setLanguage={changeLanguage} theme={theme} setTheme={setTheme} />
+      <main>
+        <Hero language={language} />
+        <Stats language={language} />
+        <About language={language} />
+        <CaseStudies language={language} />
+        <Experience language={language} />
+        <Skills language={language} />
+        <Certificates language={language} />
+        <Contact language={language} />
+      </main>
       <Footer language={language} />
-
     </div>
   );
 }

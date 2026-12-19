@@ -1,10 +1,11 @@
-function Footer() {
+import { profileData } from "../data/profileData";
 
-  const year = new Date().getFullYear();
-
+function Footer({ language }) {
   return (
-    <footer>
-      &copy; {year} <span>Mohamad Asep Shayfullah</span>. All rights reserved.
+    <footer className="footer">
+      <span>© {new Date().getFullYear()} {profileData.name}</span>
+      <span className="mono">{language === "IND" ? "Dibuat dengan React" : "Built with React"}</span>
+      <a href="#home">{language === "IND" ? "Kembali ke atas ↑" : "Back to top ↑"}</a>
     </footer>
   );
 }

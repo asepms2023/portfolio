@@ -1,6 +1,10 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
+import "@fontsource/syne/700.css";
+import "@fontsource/syne/800.css";
+import "@fontsource-variable/dm-sans";
+import "@fontsource/jetbrains-mono/500.css";
 import "./styles/index.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(

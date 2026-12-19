@@ -1,157 +1,71 @@
-import { useState, useRef } from "react";
+import { useRef, useState } from "react";
 import { certificatesData } from "../data/certificatesData";
+import SectionHead from "./SectionHead";
+import { formatDate } from "../utils/experienceHelper";
 
-// Jumlah sertifikat yang tampil sebelum "Lihat Semua"
 const INITIAL_COUNT = 6;
 
-function Certificates({ language }) {
+// Berlaku sampai akhir bulan end_date
+function isExpired(end_date) {
+  if (!end_date) return false;
+  const [y, m] = end_date.split("-").map(Number);
+  return new Date() >= new Date(y, m, 1);
+}
 
+function Certificates({ language }) {
   const data = certificatesData;
   const [showAll, setShowAll] = useState(false);
-  const sectionRef = useRef(null);
+  const ref = useRef(null);
 
-  const formatDate = (dateStr) => {
-    if (!dateStr) return null;
+  if (!data.list.length) return null;
 
-    const date = new Date(dateStr + "-01");
+  const list = data.list
+    .map((c) => ({ ...c, expired: isExpired(c.end_date) }))
+    .sort((a, b) => {
+      if (a.expired !== b.expired) return a.expired ? 1 : -1;
+      const diff = (b.start_date || "").localeCompare(a.start_date || "");
+      return diff !== 0 ? diff : (b.id || 0) - (a.id || 0);
+    });
 
-    return date.toLocaleString(
-      language === "IND" ? "id-ID" : "en-US",
-      { month: "short", year: "numeric" }
-    );
-  };
+  const visible = showAll ? list : list.slice(0, INITIAL_COUNT);
 
-  const isExpired = (end_date) => {
-    if (!end_date) return false;
-
-    const now = new Date();
-    const [y, m] = end_date.split("-").map(Number);
-    const firstDayAfterEnd = new Date(y, m, 1); // berlaku sampai akhir bulan end_date
-
-    return now >= firstDayAfterEnd;
-  };
-
-  // PREPROCESS DATA
-  const processedList = data.list.map(cert => ({
-    ...cert,
-    expired: isExpired(cert.end_date),
-  }));
-
-  // SORT
-  const sortedList = processedList.sort((a, b) => {
-
-    if (a.expired && !b.expired) return 1;
-    if (!a.expired && b.expired) return -1;
-
-    const dateA = a.start_date ? new Date(a.start_date + "-01") : new Date(0);
-    const dateB = b.start_date ? new Date(b.start_date + "-01") : new Date(0);
-
-    if (dateB - dateA !== 0) return dateB - dateA;
-
-    // tanggal sama: yang ditambahkan terakhir (id lebih besar) di depan
-    return (b.id || 0) - (a.id || 0);
-  });
-
-  const hasMore = sortedList.length > INITIAL_COUNT;
-  const visibleList = showAll ? sortedList : sortedList.slice(0, INITIAL_COUNT);
-
-  const toggleShowAll = () => {
-    if (showAll) {
-      // saat ditutup, kembali ke atas section agar tidak "tersesat" di bawah
-      sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+  const toggle = () => {
+    if (showAll) ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     setShowAll(!showAll);
   };
 
   return (
-    <section id="certificates" ref={sectionRef}>
-
-      <div className="section-label">
-        {language === "IND" ? data.label.id : data.label.en}
-      </div>
-
-      <div className="section-title">
-        {language === "IND" ? data.title.id : data.title.en}
-      </div>
-
-      <div className="divider-line"></div>
+    <section id="certificates" className="section certificates alt" ref={ref}>
+      <SectionHead label={data.label} title={data.title} language={language} />
 
       <div className="cert-grid">
-
-        {visibleList.map((cert) => {
-
-          const start = formatDate(cert.start_date);
-          const end = formatDate(cert.end_date);
-
-          const CardContent = (
-            <>
-              <div className="cert-image-wrapper">
-
-                {cert.expired && (
-                  <div className="expired-badge">
-                    {language === "IND" ? "Kadaluwarsa" : "Expired"}
-                  </div>
-                )}
-
-                <img
-                  src={cert.img}
-                  alt={`Certificate ${cert.name}`}
-                />
-
+        {visible.map((c, i) => {
+          const Tag = c.link ? "a" : "div";
+          const linkProps = c.link ? { href: c.link, target: "_blank", rel: "noopener noreferrer" } : {};
+          const start = formatDate(c.start_date, language);
+          const end = formatDate(c.end_date, language);
+          return (
+            <Tag key={c.id || c.name} className="cert-card reveal" style={{ "--d": `${i * 70}ms` }} {...linkProps}>
+              <div className="cert-img">
+                {c.expired && <span className="cert-expired">{language === "IND" ? "Kadaluwarsa" : "Expired"}</span>}
+                {c.img && <img src={c.img} alt={c.name} loading="lazy" />}
               </div>
-
-              <div className="cert-name">
-                {cert.name}
-              </div>
-
-              {(start || end) && (
-                <div className="cert-date">
-                  {start && end && `${start} - ${end}`}
-                  {start && !end && `${start}`}
-                </div>
-              )}
-            </>
+              <h4>{c.name}</h4>
+              {start && <span className="cert-date mono">{end ? `${start} — ${end}` : start}</span>}
+            </Tag>
           );
-
-          return cert.link ? (
-            <a
-              key={cert.id || cert.name}
-              href={cert.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cert-card"
-            >
-              {CardContent}
-            </a>
-          ) : (
-            <div
-              key={cert.id || cert.name}
-              className="cert-card"
-            >
-              {CardContent}
-            </div>
-          );
-
         })}
-
       </div>
 
-      {hasMore && (
-        <div className="cert-toggle-wrapper">
-          <button
-            type="button"
-            className="btn-secondary cert-toggle-btn"
-            onClick={toggleShowAll}
-          >
+      {list.length > INITIAL_COUNT && (
+        <div className="center">
+          <button type="button" className="btn btn-outline" onClick={toggle}>
             {showAll
               ? (language === "IND" ? "Tampilkan Lebih Sedikit" : "Show Less")
-              : (language === "IND"
-                  ? `Lihat Semua (${sortedList.length})`
-                  : `Show All (${sortedList.length})`)}
+              : (language === "IND" ? `Lihat Semua (${list.length})` : `Show All (${list.length})`)}
           </button>
         </div>
       )}
-
     </section>
   );
 }

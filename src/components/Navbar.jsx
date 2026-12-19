@@ -1,213 +1,80 @@
-import React, { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { navbarData } from "../data/navbarData";
+import { certificatesData } from "../data/certificatesData";
+import { profileData } from "../data/profileData";
+import { t } from "../utils/i18n";
+import Icon from "./Icon";
 
 function Navbar({ language, setLanguage, theme, setTheme }) {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("home");
+  const [scrolled, setScrolled] = useState(false);
 
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
-  const [menuOpen, setMenuOpen] = useState(false);
+  const menu = navbarData.menu.filter(
+    (m) => m.id !== "certificates" || certificatesData.list.length > 0
+  );
 
-  const navbar = navbarData;
-
-  // 🔥 HANDLE AUTO CLOSE MENU
-  const handleNavClick = () => {
-    setIsOpen(false);
-  };
-
-  // =========================
-  // SCROLL ACTIVE SECTION
-  // =========================
   useEffect(() => {
-
-    const handleScroll = () => {
-
-      const sections = [
-        "home",
-        "about",
-        "techstack",
-        "experience",
-        "certificates",
-        "projects",
-        "contact",
-      ];
-
-      const scrollPosition = window.scrollY + 150;
-
-      sections.forEach((sectionId) => {
-
-        const element = document.getElementById(sectionId);
-
-        if (element) {
-          const { offsetTop, offsetHeight } = element;
-
-          if (
-            scrollPosition >= offsetTop &&
-            scrollPosition < offsetTop + offsetHeight
-          ) {
-            setActiveSection(sectionId);
-          }
-        }
-
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+      const pos = window.scrollY + 160;
+      menu.forEach((m) => {
+        const el = document.getElementById(m.id);
+        if (el && pos >= el.offsetTop && pos < el.offsetTop + el.offsetHeight) setActive(m.id);
       });
-
     };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
+    <header className={`nav ${scrolled ? "nav-scrolled" : ""}`}>
+      <a href="#home" className="nav-logo" onClick={() => setOpen(false)}>
+        <span className="logo-mark">{profileData.logoMark}</span>
+        {profileData.logoText}<span className="logo-dot">.</span>
+      </a>
 
-    <nav>
+      <nav className={`nav-links ${open ? "open" : ""}`}>
+        {menu.map((m) => (
+          <a
+            key={m.id}
+            href={`#${m.id}`}
+            className={active === m.id ? "active" : ""}
+            onClick={() => setOpen(false)}
+          >
+            {t(m.label, language)}
+          </a>
+        ))}
+      </nav>
 
-      {/* LOGO */}
-      <div className="logo">
-        Portfolio<span>.</span>
+      <div className="nav-right">
+        <div className="seg" role="group" aria-label="Language">
+          <span className={`seg-thumb ${language === "IND" ? "right" : ""}`} />
+          <button type="button" className={language === "ENG" ? "on" : ""} onClick={() => setLanguage("ENG")}>EN</button>
+          <button type="button" className={language === "IND" ? "on" : ""} onClick={() => setLanguage("IND")}>ID</button>
+        </div>
+
+        <button
+          type="button"
+          className="icon-btn"
+          aria-label="Toggle theme"
+          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+        >
+          <span key={theme} className="spin-in"><Icon name={theme === "dark" ? "sun" : "moon"} /></span>
+        </button>
+
+        <button
+          type="button"
+          className={`hamburger ${open ? "active" : ""}`}
+          onClick={() => setOpen(!open)}
+          aria-label="Menu"
+        >
+          <span /><span /><span />
+        </button>
       </div>
-
-      {/* HAMBURGER */}
-      <div
-        className={`hamburger ${isOpen ? "active" : ""}`}
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        <span className="bar"></span>
-        <span className="bar"></span>
-        <span className="bar"></span>
-      </div>
-
-      {/* MENU */}
-      <ul className={`nav-links ${isOpen ? "open" : ""}`}>
-
-        <li>
-          <a 
-            href="#home" 
-            className={activeSection === "home" ? "active" : ""}
-            onClick={handleNavClick}
-          >
-            {language === "IND" ? navbar.menu.home.id : navbar.menu.home.en}
-          </a>
-        </li>
-
-        <li>
-          <a 
-            href="#about" 
-            className={activeSection === "about" ? "active" : ""}
-            onClick={handleNavClick}
-          >
-            {language === "IND" ? navbar.menu.about.id : navbar.menu.about.en}
-          </a>
-        </li>
-
-        <li>
-          <a 
-            href="#techstack" 
-            className={activeSection === "techstack" ? "active" : ""}
-            onClick={handleNavClick}
-          >
-            {language === "IND" ? navbar.menu.skills.id : navbar.menu.skills.en}
-          </a>
-        </li>
-
-        <li>
-          <a 
-            href="#experience" 
-            className={activeSection === "experience" ? "active" : ""}
-            onClick={handleNavClick}
-          >
-            {language === "IND" ? navbar.menu.experience.id : navbar.menu.experience.en}
-          </a>
-        </li>
-
-        <li>
-          <a 
-            href="#certificates" 
-            className={activeSection === "certificates" ? "active" : ""}
-            onClick={handleNavClick}
-          >
-            {language === "IND" ? navbar.menu.certificates.id : navbar.menu.certificates.en}
-          </a>
-        </li>
-
-        <li>
-          <a 
-            href="#projects" 
-            className={activeSection === "projects" ? "active" : ""}
-            onClick={handleNavClick}
-          >
-            {language === "IND" ? navbar.menu.projects.id : navbar.menu.projects.en}
-          </a>
-        </li>
-
-        <li>
-          <a 
-            href="#contact" 
-            className={activeSection === "contact" ? "active" : ""}
-            onClick={handleNavClick}
-          >
-            {language === "IND" ? navbar.menu.contact.id : navbar.menu.contact.en}
-          </a>
-        </li>
-
-        {/* SETTINGS */}
-        <li className="nav-settings">
-
-          <button
-            className="settings-btn"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            ⚙
-          </button>
-
-          {menuOpen && (
-
-            <div className="settings-dropdown">
-
-              {/* LANGUAGE */}
-              <div className="toggle-row">
-                <div className="settings-icon">
-                  <img src={navbar.images.language} alt="language" />
-                </div>
-
-                <label className="switch">
-                  <input
-                    type="checkbox"
-                    checked={language === "IND"}
-                    onChange={(e) =>
-                      setLanguage(e.target.checked ? "IND" : "ENG")
-                    }
-                  />
-                  <span className="slider"></span>
-                </label>
-              </div>
-
-              {/* THEME */}
-              <div className="toggle-row">
-                <div className="settings-icon">
-                  <img src={navbar.images.theme} alt="theme" />
-                </div>
-
-                <label className="switch">
-                  <input
-                    type="checkbox"
-                    checked={theme === "light"}
-                    onChange={(e) =>
-                      setTheme(e.target.checked ? "light" : "dark")
-                    }
-                  />
-                  <span className="slider"></span>
-                </label>
-              </div>
-
-            </div>
-
-          )}
-
-        </li>
-
-      </ul>
-
-    </nav>
+    </header>
   );
 }
 

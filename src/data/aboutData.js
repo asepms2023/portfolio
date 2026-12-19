@@ -1,47 +1,44 @@
 export const aboutData = {
-  label: {
-    en: "About Me",
-    id: "Tentang Saya"
-  },
+  label: { en: "About Me", id: "Tentang Saya" },
+  title: { en: "Business first, then the system.", id: "Pahami bisnisnya dulu, baru sistemnya." },
 
-  title: {
-    first: {
-      en: "Technical Consultant",
-      id: "Technical Consultant"
+  paragraphs: [
+    {
+      en: "I'm a Technical Consultant specialising in IBM Planning Analytics (TM1). I build planning and budgeting models end to end — cube and dimension design, Turbo Integrator processes, rules, and Python integrations with the systems around them.",
+      id: "Saya Technical Consultant yang berfokus pada IBM Planning Analytics (TM1). Saya membangun model perencanaan dan penganggaran dari awal sampai akhir — desain cube dan dimensi, proses Turbo Integrator, rules, serta integrasi Python dengan sistem di sekitarnya."
     },
-    second: {
-      en: "& System Analyst",
-      id: "& System Analyst"
+    {
+      en: "Before consulting I worked as a System Analyst and IT Business Analyst on supply-chain and banking systems — writing specification documents, coordinating developers, preparing test scenarios and training users. That habit stuck: understand the process and the people first, then design the model.",
+      id: "Sebelum menjadi konsultan, saya bekerja sebagai System Analyst dan IT Business Analyst di sistem supply chain dan perbankan — menyusun dokumen spesifikasi, berkoordinasi dengan developer, menyiapkan skenario uji, dan melatih user. Kebiasaan itu terbawa: pahami proses dan penggunanya dulu, baru rancang modelnya."
     }
-  },
+  ],
 
-  description: {
-    first: {
-      en: "I am a Technical Consultant with experience in enterprise system development, business requirement analysis, and system implementation. My work focuses on transforming business processes into scalable and reliable technology solutions.",
-      id: "Saya adalah seorang Technical Consultant dengan pengalaman dalam pengembangan sistem enterprise, analisis kebutuhan bisnis, serta implementasi sistem. Fokus pekerjaan saya adalah mengubah proses bisnis menjadi solusi teknologi yang scalable dan andal."
+  processLabel: { en: "How I Work", id: "Cara Saya Bekerja" },
+  process: [
+    {
+      en: "Discover", id: "Gali Kebutuhan",
+      descEn: "Workshops with finance and operations users to map the current process, pain points and reports they actually need.",
+      descId: "Diskusi dengan user finance dan operasional untuk memetakan proses saat ini, kendala, dan laporan yang benar-benar dibutuhkan."
     },
-    second: {
-      en: "Experienced in enterprise platforms, ERP data integration, and financial planning systems using technologies such as Python, SQL, and IBM Planning Analytics. I am passionate about bridging business needs with effective technical solutions and supporting organizations in optimizing their digital systems.",
-      id: "Berpengalaman dalam platform enterprise, integrasi data ERP, serta sistem perencanaan keuangan menggunakan teknologi seperti Python, SQL, dan IBM Planning Analytics. Saya memiliki minat besar dalam menjembatani kebutuhan bisnis dengan solusi teknis yang efektif serta membantu organisasi mengoptimalkan sistem digital."
+    {
+      en: "Design", id: "Rancang",
+      descEn: "Blueprint: cube and dimension design, data flow, versions and security.",
+      descId: "Blueprint: desain cube dan dimensi, alur data, versi, dan keamanan."
+    },
+    {
+      en: "Build", id: "Bangun",
+      descEn: "Turbo Integrator processes, rules, admin tooling, and Python/API integrations.",
+      descId: "Proses Turbo Integrator, rules, tools admin, serta integrasi Python/API."
+    },
+    {
+      en: "Validate", id: "Validasi",
+      descEn: "Test scenarios, reconciliation against source data, and SIT/UAT with the people who will use it every month.",
+      descId: "Skenario uji, rekonsiliasi dengan data sumber, serta SIT/UAT bersama orang yang akan memakainya setiap bulan."
+    },
+    {
+      en: "Train & Support", id: "Training & Dukungan",
+      descEn: "User guides and training, go-live, then post-implementation support while the model settles into the planning cycle.",
+      descId: "User guide dan training, go-live, lalu dukungan pasca-implementasi sampai model berjalan dalam siklus perencanaan."
     }
-  },
-
-  stats: {
-    experience: {
-      en: "Years Experience",
-      id: "Tahun Pengalaman"
-    },
-    companies: {
-      en: "Companies",
-      id: "Perusahaan"
-    },
-    projects: {
-      en: "Enterprise Projects",
-      id: "Proyek Enterprise"
-    },
-    tools: {
-      en: "Technical Skills",
-      id: "Keahlian Teknis"
-    }
-  }
+  ]
 };

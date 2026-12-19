@@ -1,37 +1,12 @@
+// id = id section (jangan diubah), label = teks menu
 export const navbarData = {
-  menu: {
-    home: {
-      en: "Home",
-      id: "Beranda"
-    },
-    about: {
-      en: "About",
-      id: "Tentang"
-    },
-    skills: {
-      en: "Skills",
-      id: "Keahlian"
-    },
-    experience: {
-      en: "Experience",
-      id: "Pengalaman"
-    },
-    certificates: {
-      en: "Certificates",
-      id: "Sertifikat"
-    },
-    projects: {
-      en: "Projects",
-      id: "Proyek"
-    },
-    contact: {
-      en: "Contact",
-      id: "Kontak"
-    }
-  },
-
-  images: {
-    language: "/assets/img/theme/indonesia.png",
-    theme: "/assets/img/theme/brightness.png"
-  }
+  menu: [
+    { id: "home", label: { en: "Home", id: "Beranda" } },
+    { id: "about", label: { en: "About", id: "Tentang" } },
+    { id: "work", label: { en: "Case Studies", id: "Studi Kasus" } },
+    { id: "experience", label: { en: "Experience", id: "Pengalaman" } },
+    { id: "skills", label: { en: "Skills", id: "Keahlian" } },
+    { id: "certificates", label: { en: "Certificates", id: "Sertifikat" } },
+    { id: "contact", label: { en: "Contact", id: "Kontak" } }
+  ]
 };
