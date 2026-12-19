@@ -35,8 +35,8 @@ export const caseStudiesData = {
         id: "myfinaa — aplikasi keuangan bersama untuk pasangan"
       },
       context: {
-        en: "Our household finances lived in Excel. I wrote the BRD myself and built an app for two users with shared pay-cycle periods, budgets and goals — so month-end reconciliation stops being a spreadsheet chore.",
-        id: "Keuangan rumah tangga kami awalnya di Excel. Saya menulis BRD sendiri lalu membangun aplikasi untuk dua user dengan periode gajian bersama, budget, dan tujuan tabungan — supaya rekonsiliasi akhir bulan tidak lagi jadi pekerjaan spreadsheet."
+        en: "Our finances used to live in Excel. I wrote the BRD myself and built an app for two users with shared pay-cycle periods, budgets and goals — so month-end reconciliation stops being a spreadsheet chore.",
+        id: "Keuangan kami awalnya dicatat di Excel. Saya menulis BRD sendiri lalu membangun aplikasi untuk dua user dengan periode gajian bersama, budget, dan tujuan tabungan — supaya rekonsiliasi akhir bulan tidak lagi jadi pekerjaan spreadsheet."
       },
       approach: [
         { en: "Custom shared periods (e.g. 24th–23rd) with closing, reconciliation and a limited correction window.", id: "Periode bersama yang bisa diatur (mis. tanggal 24–23) dengan closing, rekonsiliasi, dan batas koreksi." },
