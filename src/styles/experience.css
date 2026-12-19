@@ -26,7 +26,7 @@
 }
 .exp-item.current .exp-dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent); }
 .exp-duration { font-size: 12.5px; color: var(--muted); }
-.exp-company { font-family: var(--font-display); font-size: 19px; line-height: 1.25; color: var(--heading); }
+.exp-company { display: block; font-family: var(--font-display); font-size: 19px; line-height: 1.25; color: var(--heading); }
 .exp-location { font-size: 13.5px; color: var(--muted); }
 .exp-domain {
   display: inline-block; margin-left: 10px;
@@ -49,3 +49,39 @@
 .exp-role ul { list-style: none; display: grid; gap: 6px; }
 .exp-role li { position: relative; padding-left: 18px; font-size: 15px; color: var(--muted); }
 .exp-role li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 6px; height: 1.5px; background: var(--accent); }
+
+/* ---- Buka / tutup deskripsi ---- */
+.exp-head {
+  width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+  background: none; border: 0; padding: 0; margin: 0; text-align: left;
+  font: inherit; color: inherit; cursor: pointer;
+}
+.exp-head:disabled { cursor: default; }
+.exp-head-text { min-width: 0; }
+.exp-head:hover .exp-company { color: var(--accent); }
+.exp-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.exp-chevron {
+  flex-shrink: 0; display: grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 8px;
+  border: 1px solid var(--line-2); color: var(--accent); font-size: 13px;
+  transform: rotate(-90deg);
+  transition: transform .35s var(--ease), background .2s, border-color .2s;
+}
+.exp-head:hover .exp-chevron { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.exp-item[data-open="true"] .exp-chevron { transform: rotate(0deg); }
+
+.exp-points { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+.exp-item[data-open="true"] .exp-points { grid-template-rows: 1fr; }
+.exp-points-inner { overflow: hidden; min-height: 0; opacity: 0; transition: opacity .3s ease; }
+.exp-item[data-open="true"] .exp-points-inner { opacity: 1; transition-delay: .1s; }
+
+/* ---- Show more / Show less ---- */
+.points-toggle {
+  margin: 10px 0 2px 18px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid var(--line-2); background: transparent;
+  color: var(--accent); font-size: 12px; cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.points-toggle:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.points-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.exp-item.is-visible .exp-role li.point-extra { animation-delay: calc(var(--j) * 70ms); }
