@@ -48,8 +48,26 @@
 }
 
 @media (max-width: 600px) {
+  /* HP: foto diperbesar ke arah orangnya, kartu digeser supaya wajah & angka "Years Exp." tidak tertutup */
+  .hero-photo { margin-bottom: 70px; }
   .photo-wrapper { width: 250px; height: 300px; }
-  .model-card { left: -20px; width: 205px; }
+  .profile-main { transform: scale(1.75); transform-origin: 55% 62%; }
+  .badge-floating { right: -12px; top: 18px; bottom: auto; padding: 8px 12px; }
+  .model-card { left: -18px; bottom: -78px; width: 190px; padding: 11px 13px; border-radius: 18px; }
+  .model-grid { gap: 4px; }
+  .model-row { grid-template-columns: 58px repeat(6, 1fr); }
+  .model-label { font-size: 9.5px; white-space: nowrap; }
+  .model-cell { height: 8px; }
+  .model-foot { margin-top: 7px; }
+
+  /* HP: sertifikat 2 kolom kiri-kanan */
+  .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cert-card { padding: 8px; }
+  .cert-img { border-radius: 8px; margin-bottom: 8px; }
+  .cert-img img { height: 96px; }
+  .cert-card h4 { font-size: 13px; }
+  .cert-date { font-size: 11px; }
+  .cert-expired { font-size: 9.5px; padding: 2px 6px; top: 5px; left: 5px; }
   .exp-domain { margin-left: 0; margin-top: 6px; }
   .exp-location { display: block; }
   .process { grid-template-columns: 1fr; }
