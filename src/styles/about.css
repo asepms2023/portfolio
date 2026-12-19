@@ -1,0 +1,36 @@
+/* =========================
+   TENTANG SAYA + HOW I WORK
+========================= */
+/* ABOUT */
+.about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
+.about-text p { font-size: 17px; color: var(--muted); margin-bottom: 16px; }
+.about-text p:first-child { color: var(--text); }
+
+.process { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; counter-reset: step; }
+.process-step {
+  position: relative;
+  padding: 22px 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: border-color .3s, transform .35s var(--ease);
+}
+.process-step.is-visible:hover { border-color: var(--accent); transform: translateY(-5px); }
+.process-step::after {
+  content: ""; position: absolute; left: 20px; right: 20px; top: 0; height: 2px;
+  background: var(--accent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .8s var(--ease) calc(var(--d, 0ms) + 300ms);
+}
+.process-step.is-visible::after { transform: scaleX(1); }
+.process-index { font-size: 13px; color: var(--accent); }
+.process-step h4 { font-family: var(--font-display); font-size: 17px; margin: 8px 0 6px; color: var(--heading); }
+.process-progress { position: absolute; left: 20px; right: 20px; bottom: 14px; height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.process-progress::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transform: scaleX(0); transform-origin: left;
+}
+.process-step.is-visible .process-progress::after { animation: fillBar 1.2s var(--ease) forwards; animation-delay: calc(var(--d, 0ms) + 500ms); }
+@keyframes fillBar { to { transform: scaleX(1); } }
+.process-step p { font-size: 14px; color: var(--muted); padding-bottom: 14px; }

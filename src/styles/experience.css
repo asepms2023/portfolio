@@ -1,0 +1,51 @@
+/* =========================
+   PENGALAMAN KERJA
+========================= */
+/* EXPERIENCE */
+.timeline { position: relative; display: grid; gap: 0; }
+.timeline::before { content: ""; position: absolute; left: 132px; top: 10px; bottom: 10px; width: 1px; background: var(--line-2); }
+.exp-item { position: relative; }
+.exp-item::after {
+  content: ""; position: absolute; left: 132px; top: 14px; width: 1px; height: calc(100% - 4px);
+  background: linear-gradient(var(--accent), transparent);
+  transform: scaleY(0); transform-origin: top;
+  transition: transform 1.2s var(--ease) calc(var(--d, 0ms) + 200ms);
+}
+.exp-item.is-visible::after { transform: scaleY(1); }
+.exp-item.reveal { transform: translateX(-24px); }
+.exp-item.reveal.is-visible { transform: none; }
+.exp-role li { opacity: 0; transform: translateX(-8px); }
+.exp-item.is-visible .exp-role li { animation: slideIn .5s var(--ease) forwards; animation-delay: calc(var(--i) * 90ms + 600ms); }
+@keyframes slideIn { to { opacity: 1; transform: none; } }
+.exp-item { display: grid; grid-template-columns: 140px 1fr; gap: 28px; padding: 6px 0 34px; }
+.exp-side { position: relative; text-align: right; padding-right: 28px; padding-top: 4px; }
+.exp-dot {
+  position: absolute; right: -5px; top: 9px;
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--line-2);
+}
+.exp-item.current .exp-dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent); }
+.exp-duration { font-size: 12.5px; color: var(--muted); }
+.exp-company { font-family: var(--font-display); font-size: 19px; line-height: 1.25; color: var(--heading); }
+.exp-location { font-size: 13.5px; color: var(--muted); }
+.exp-domain {
+  display: inline-block; margin-left: 10px;
+  font-family: var(--font-mono); font-size: 11.5px;
+  padding: 2px 9px; border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent);
+}
+.exp-role { margin-top: 14px; }
+.exp-role.multi { padding-left: 16px; border-left: 2px solid var(--line); }
+.exp-role.multi:first-of-type { border-color: var(--accent); }
+.exp-role-head { display: flex; align-items: center; gap: 10px; }
+.exp-role h4 { font-size: 16.5px; font-weight: 600; }
+.exp-role-head .tw { display: inline-block; }
+.now {
+  font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent);
+}
+.exp-period { display: block; font-size: 12.5px; color: var(--muted); margin: 2px 0 8px; }
+.exp-role ul { list-style: none; display: grid; gap: 6px; }
+.exp-role li { position: relative; padding-left: 18px; font-size: 15px; color: var(--muted); }
+.exp-role li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 6px; height: 1.5px; background: var(--accent); }

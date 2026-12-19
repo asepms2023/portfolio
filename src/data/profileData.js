@@ -23,7 +23,7 @@ export const profileData = {
   socials: {
     email: "asepms2023@gmail.com",
     linkedin: "m-asep-shayfullah-0423171b9",   // username LinkedIn
-    github: "asepms2023",                     // username GitHub
+    // github: "asepms2023",                     // username GitHub
     whatsapp: ""                              // isi 628xxxxxxxxxx agar muncul
   }
 };

@@ -1,5 +1,12 @@
+/* Urutan impor penting: base dulu, responsive paling akhir */
 @import "./base.css";
 @import "./navbar.css";
 @import "./hero.css";
-@import "./sections.css";
+@import "./stats.css";
+@import "./about.css";
+@import "./work.css";
+@import "./experience.css";
+@import "./skills.css";
+@import "./certificates.css";
+@import "./contact.css";
 @import "./responsive.css";
