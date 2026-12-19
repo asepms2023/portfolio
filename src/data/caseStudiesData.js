@@ -104,7 +104,7 @@ export const caseStudiesData = {
         en: "Built from the initial implementation: requirements and blueprint, cube & dimension design, Turbo Integrator, rules, the Python integration service, test scenarios, user training, go-live and post-go-live support.",
         id: "Dibangun dari implementasi awal: kebutuhan dan blueprint, desain cube & dimensi, Turbo Integrator, rules, layanan integrasi Python, skenario uji, training user, go-live, dan dukungan pasca go-live."
       },
-      stack: ["IBM Planning Analytics", "Turbo Integrator", "TM1 Rules", "PAW", "Python", "Flask", "TM1py"]
+      stack: ["IBM Planning Analytics", "Turbo Integrator", "TM1 Rules", "Python", "Flask", "TM1py"]
     },
 
     // ---------- 03: FP&A (project TM1 pertama) ----------
@@ -146,7 +146,8 @@ export const caseStudiesData = {
         en: "Built from the initial implementation: requirements and blueprint, cube & dimension design, Turbo Integrator, rules, test scenarios, user training, go-live and post-go-live support.",
         id: "Dibangun dari implementasi awal: kebutuhan dan blueprint, desain cube & dimensi, Turbo Integrator, rules, skenario uji, training user, go-live, dan dukungan pasca go-live."
       },
-      stack: ["IBM Planning Analytics", "Turbo Integrator", "TM1 Rules", "PAW", "TM1py"]
+      stack: ["IBM Planning Analytics", "Turbo Integrator", "TM1 Rules"]
+      //  "PAW" "TM1py"]
     },
 
     // ---------- 04: Procurement (System Analyst) ----------
