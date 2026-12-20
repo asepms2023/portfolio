@@ -41,6 +41,22 @@ export const certificatesData = {
       link: "",
       start_date: "2023-11",
       end_date: "2026-11"
+    },
+    {
+      id: 5,
+      name: "test aja",
+      img: "/assets/img/certificate/Dasar Pemrograman Website Developer.jpg",
+      link: "",
+      start_date: "2026-11",
+      end_date: ""
+    },
+    {
+      id: 6,
+      name: "test aja2",
+      img: "/assets/img/certificate/Dasar Pemrograman Website Developer.jpg",
+      link: "",
+      start_date: "2026-10",
+      end_date: "2026-11"
     }
   ]
 };
